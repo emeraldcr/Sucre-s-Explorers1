@@ -23,7 +23,7 @@ Sucre Explorer nace de la pasión de un grupo de amigos del pueblo de Sucre por 
 
 ## Tecnología
 
-Sitio estático de un solo archivo (`index.html`) con HTML, CSS y JavaScript embebidos. No requiere build ni dependencias.
+Sitio estático organizado por responsabilidades: `index.html` contiene la estructura semántica, `assets/css/styles.css` concentra la identidad visual y el diseño responsive, y `assets/js/app.js` maneja navegación, tours, animaciones y microinteracciones. No requiere build ni dependencias.
 
 ## Cómo verlo en local
 
@@ -33,6 +33,18 @@ python3 -m http.server 8000
 ```
 
 O simplemente abrí `index.html` en el navegador.
+
+## Arquitectura
+
+```text
+.
+├── index.html              # Contenido y estructura semántica de la página
+└── assets
+    ├── css
+    │   └── styles.css      # Sistema visual, responsive y estados accesibles
+    └── js
+        └── app.js          # Navegación móvil, tours, animaciones y año dinámico
+```
 
 ## Pendientes
 
