@@ -1,0 +1,1581 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sucre Explorer | Turismo de aventura, naturaleza y comunidad en Sucre, Costa Rica</title>
+    <meta name="description" content="Sucre Explorer es turismo comunitario de aventura y rural en Sucre, Costa Rica. Ríos, cañones, montañas, birdwatching, cultura local y experiencias nocturnas guiadas por jóvenes del pueblo.">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%232e7d52' d='M12 2L2 21h20L12 2zm0 4.8L17.7 18H6.3L12 6.8z'/%3E%3Cpath fill='%231f7a99' d='M12 11l-3.2 6h6.4L12 11z'/%3E%3C/svg%3E">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* ===== Variables — Identidad visual Sucre Explorer ===== */
+        :root {
+            --forest: #2e7d52;        /* Verde bosque (color principal) */
+            --forest-deep: #143726;   /* Verde profundo para fondos y texto */
+            --forest-soft: #4ca877;   /* Verde claro para acentos */
+            --river: #1f7a99;         /* Azul río (color secundario) */
+            --river-deep: #14566e;
+            --earth: #c0814c;         /* Tono tierra / arcilla (énfasis) */
+            --earth-soft: #e0b487;
+            --sand: #f7f3ea;          /* Fondo claro cálido */
+            --bg-light: #eef3ec;      /* Fondo claro verdoso */
+            --text-light: #f9f9f9;
+            --text-dark: #2d2d2d;
+            --text-muted: #5d6660;
+
+            --font-main: 'Poppins', sans-serif;
+            --font-heading: 'Playfair Display', serif;
+            --transition-speed: 0.4s;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: var(--font-main);
+            color: var(--text-dark);
+            line-height: 1.7;
+            background-color: #fff;
+        }
+
+        /* ===== Global ===== */
+        h1, h2, h3 {
+            font-family: var(--font-heading);
+            color: var(--forest-deep);
+            font-weight: 700;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 3rem;
+            margin-bottom: 0.5rem;
+            letter-spacing: 1px;
+            color: var(--forest-deep);
+            position: relative;
+            padding-bottom: 18px;
+            line-height: 1.15;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 90px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--forest) 0%, var(--river) 100%);
+            border-radius: 2px;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            font-size: 1.25rem;
+            max-width: 760px;
+            margin: 0 auto 4rem;
+            color: var(--text-muted);
+            font-weight: 300;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 5%;
+        }
+
+        .eyebrow {
+            display: inline-block;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--river);
+            margin-bottom: 0.75rem;
+        }
+
+        /* ===== Botón WhatsApp flotante ===== */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            z-index: 1000;
+            background-color: #25D366;
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s ease;
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        /* ===== Header / Navegación ===== */
+        header {
+            background-color: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(6px);
+            padding: 0.9rem 5%;
+            box-shadow: 0 4px 20px rgba(20, 55, 38, 0.08);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            transition: all var(--transition-speed) ease;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: var(--font-heading);
+            font-size: 1.9rem;
+            font-weight: 800;
+            color: var(--forest);
+            letter-spacing: -0.5px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .logo span {
+            color: var(--forest-deep);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.2rem;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--forest-deep);
+            font-weight: 600;
+            font-size: 0.98rem;
+            padding: 0.5rem 0;
+            position: relative;
+            transition: color var(--transition-speed);
+        }
+
+        .nav-links a:hover {
+            color: var(--forest);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 3px;
+            bottom: -5px;
+            left: 50%;
+            background-color: var(--forest);
+            transition: width var(--transition-speed) ease, left var(--transition-speed) ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+            left: 0;
+        }
+
+        .book-btn {
+            background-color: var(--earth);
+            color: #fff !important;
+            padding: 0.65rem 1.4rem;
+            border-radius: 30px;
+            font-weight: 700;
+            transition: transform var(--transition-speed), box-shadow var(--transition-speed), background-color var(--transition-speed);
+            margin-left: 0.5rem;
+        }
+
+        .book-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(192, 129, 76, 0.5);
+            background-color: #a86d3b;
+        }
+
+        .book-btn::after { display: none; }
+
+        /* ===== Hero ===== */
+        .hero {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 9rem 5%;
+            min-height: 82vh;
+            background:
+                linear-gradient(rgba(20, 55, 38, 0.55), rgba(20, 86, 110, 0.75)),
+                url('https://wpapi.larepublica.net/wp-content/uploads/2020/11/20201110091316.pozo-verde.jpg') center center/cover no-repeat;
+            background-attachment: fixed;
+            text-align: center;
+        }
+
+        .hero-text {
+            padding: 2rem;
+            max-width: 950px;
+            animation: fadeIn 1.5s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .hero-text .eyebrow {
+            color: var(--earth-soft);
+        }
+
+        .hero-text h1 {
+            color: var(--text-light);
+            font-size: 4.6rem;
+            font-weight: 800;
+            line-height: 1.08;
+            margin-bottom: 1.5rem;
+            text-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+        }
+
+        .hero-text h1 span {
+            color: var(--forest-soft);
+        }
+
+        .hero-subtitle {
+            color: #f1f1f1;
+            font-size: 1.5rem;
+            font-weight: 300;
+            max-width: 760px;
+            margin: 0 auto 2.8rem;
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 1.2rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .cta-btn {
+            background-color: var(--forest);
+            color: #fff;
+            padding: 1.1rem 3rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-size: 1.2rem;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            transition: transform var(--transition-speed), box-shadow var(--transition-speed), background-color var(--transition-speed);
+        }
+
+        .cta-btn:hover {
+            transform: scale(1.06);
+            box-shadow: 0 12px 25px rgba(46, 125, 82, 0.6);
+            background-color: #25623f;
+        }
+
+        .cta-btn.outline {
+            background-color: rgba(255, 255, 255, 0.12);
+            border: 2px solid #fff;
+        }
+
+        .cta-btn.outline:hover {
+            background-color: #fff;
+            color: var(--forest-deep);
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.3);
+        }
+
+        .cta-btn.whatsapp { background-color: #25D366; }
+        .cta-btn.whatsapp:hover { background-color: #1da851; box-shadow: 0 12px 25px rgba(37, 211, 102, 0.5); }
+
+        /* ===== Animaciones de entrada ===== */
+        .animated {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 1s ease-out, transform 1s ease-out;
+        }
+
+        .fade-in-up {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ===== Nuestra esencia ===== */
+        .essence-section {
+            padding: 7rem 0;
+            background-color: var(--sand);
+        }
+
+        .essence-container {
+            display: flex;
+            align-items: center;
+            gap: 5rem;
+            flex-wrap: wrap;
+        }
+
+        .essence-image {
+            flex: 1;
+            min-width: 340px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .essence-image img {
+            width: 100%;
+            max-width: 520px;
+            height: auto;
+            border-radius: 18px;
+            box-shadow: 0 18px 45px rgba(20, 55, 38, 0.25);
+            border: 6px solid #fff;
+            transition: transform 0.5s, box-shadow 0.5s;
+        }
+
+        .essence-image img:hover {
+            transform: scale(1.02);
+            box-shadow: 0 24px 55px rgba(20, 55, 38, 0.35);
+        }
+
+        .essence-text {
+            flex: 1.3;
+            min-width: 340px;
+        }
+
+        .essence-text h2 {
+            font-size: 2.8rem;
+            margin-bottom: 1.2rem;
+            color: var(--forest-deep);
+        }
+
+        .essence-text p {
+            font-size: 1.1rem;
+            margin-bottom: 1.3rem;
+            color: var(--text-muted);
+            line-height: 1.85;
+        }
+
+        .essence-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+            margin-top: 1.8rem;
+        }
+
+        .essence-tags span {
+            background: #fff;
+            border: 1px solid #dfe6df;
+            color: var(--forest);
+            padding: 0.5rem 1.1rem;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        .essence-tags span i { color: var(--earth); margin-right: 6px; }
+
+        /* ===== Categorías / Experiencias ===== */
+        .categories-section {
+            padding: 7rem 0;
+            background-color: #fff;
+        }
+
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .category-card {
+            background-color: var(--forest-deep);
+            border-radius: 20px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: transform var(--transition-speed) ease, box-shadow var(--transition-speed) ease;
+            box-shadow: 0 10px 30px rgba(20, 55, 38, 0.12);
+            display: flex;
+            flex-direction: column;
+            height: 420px;
+            position: relative;
+        }
+
+        .category-card:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 25px 50px rgba(20, 55, 38, 0.3);
+        }
+
+        .category-image-wrapper {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+        }
+
+        .category-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: brightness(0.82);
+            transition: transform 0.6s ease, filter 0.6s ease;
+        }
+
+        .category-card:hover .category-image {
+            transform: scale(1.12);
+            filter: brightness(0.92);
+        }
+
+        .image-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to top, rgba(20, 55, 38, 0.9) 0%, rgba(20, 55, 38, 0) 60%);
+            transition: background 0.4s ease;
+        }
+
+        .category-card:hover .image-overlay {
+            background: linear-gradient(to top, var(--forest) 0%, rgba(31, 122, 153, 0.15) 85%);
+        }
+
+        .category-info {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            padding: 2rem 1.5rem;
+            text-align: center;
+            z-index: 10;
+        }
+
+        .category-icon {
+            font-size: 1.8rem;
+            color: var(--earth-soft);
+            margin-bottom: 0.4rem;
+            transition: color var(--transition-speed);
+        }
+
+        .category-card h3 {
+            color: var(--text-light);
+            font-size: 1.85rem;
+            margin-bottom: 0.4rem;
+            letter-spacing: 0.5px;
+            text-shadow: 0 2px 6px rgba(0, 0, 0, 0.7);
+            transition: color var(--transition-speed);
+        }
+
+        .category-card p {
+            color: #eee;
+            font-size: 1.02rem;
+            font-weight: 300;
+            opacity: 0.95;
+        }
+
+        .category-card:hover h3,
+        .category-card:hover .category-icon { color: #fff; }
+        .category-card:hover p { color: #fff; font-weight: 400; }
+
+        /* ===== Tours ===== */
+        .tours-section {
+            padding: 6rem 5%;
+            background-color: var(--bg-light);
+            display: none;
+            min-height: 80vh;
+        }
+
+        .tours-section.active { display: block; }
+
+        .back-btn {
+            background-color: #fff;
+            color: var(--forest);
+            padding: 0.85rem 1.8rem;
+            border: 2px solid var(--forest);
+            border-radius: 50px;
+            font-size: 1.02rem;
+            font-weight: 600;
+            cursor: pointer;
+            margin-bottom: 3rem;
+            transition: all var(--transition-speed);
+        }
+
+        .back-btn:hover {
+            background-color: var(--forest);
+            color: #fff;
+            transform: translateX(-5px);
+        }
+
+        .tours-intro {
+            text-align: center;
+            max-width: 720px;
+            margin: 0 auto 3rem;
+            color: var(--text-muted);
+            font-size: 1.1rem;
+        }
+
+        .tours-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .tour-card {
+            background-color: #fff;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(20, 55, 38, 0.1);
+            transition: transform 0.4s, box-shadow 0.4s;
+            display: flex;
+            flex-direction: column;
+            border: 1px solid #e2e8e2;
+        }
+
+        .tour-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 50px rgba(20, 55, 38, 0.16);
+        }
+
+        .tour-image {
+            width: 100%;
+            height: 180px;
+            background: linear-gradient(135deg, var(--forest) 0%, var(--river) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3.6rem;
+            color: #fff;
+            border-bottom: 5px solid var(--earth);
+        }
+
+        .tour-content {
+            padding: 2rem;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .tour-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            align-self: flex-start;
+            background: var(--bg-light);
+            color: var(--river-deep);
+            font-size: 0.78rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            margin-bottom: 0.9rem;
+        }
+
+        .tour-content h3 {
+            font-size: 1.6rem;
+            margin-bottom: 0.7rem;
+            color: var(--forest-deep);
+            font-weight: 700;
+        }
+
+        .tour-content p {
+            color: var(--text-muted);
+            margin-bottom: 1.8rem;
+            font-size: 1rem;
+            flex-grow: 1;
+        }
+
+        .tour-details {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: auto;
+            padding-top: 1rem;
+            border-top: 1px dashed #d3ddd3;
+        }
+
+        .tour-price {
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: var(--earth);
+        }
+
+        .tour-price small { font-size: 0.8rem; color: var(--text-muted); font-weight: 500; }
+
+        .tour-btn {
+            background-color: #25D366;
+            color: #fff;
+            padding: 0.75rem 1.4rem;
+            border: none;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.95rem;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all var(--transition-speed);
+        }
+
+        .tour-btn:hover {
+            background-color: #1da851;
+            transform: scale(1.05);
+        }
+
+        /* ===== Somos de aquí ===== */
+        .local-section {
+            padding: 6rem 0;
+            background:
+                linear-gradient(rgba(20, 55, 38, 0.86), rgba(20, 86, 110, 0.86)),
+                url('https://sancarlosdigital.com/wp-content/uploads/2024/03/canon-lavieja2.jpg') center center/cover fixed no-repeat;
+            color: #fff;
+            text-align: center;
+        }
+
+        .local-section .eyebrow { color: var(--earth-soft); }
+
+        .local-section h2 {
+            color: #fff;
+            font-size: 2.8rem;
+            margin-bottom: 1.2rem;
+        }
+
+        .local-quote {
+            max-width: 820px;
+            margin: 0 auto 3rem;
+            font-size: 1.35rem;
+            font-weight: 300;
+            line-height: 1.7;
+            color: #f1f1f1;
+        }
+
+        .local-stats {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 3.5rem;
+        }
+
+        .local-stat { min-width: 160px; }
+
+        .local-stat .num {
+            font-family: var(--font-heading);
+            font-size: 2.8rem;
+            font-weight: 800;
+            color: var(--forest-soft);
+            display: block;
+            line-height: 1;
+        }
+
+        .local-stat .label {
+            font-size: 1rem;
+            color: #e8e8e8;
+            margin-top: 0.5rem;
+        }
+
+        /* ===== Nuestro propósito ===== */
+        .purpose-section {
+            padding: 7rem 0;
+            background-color: var(--sand);
+        }
+
+        .purpose-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .purpose-card {
+            background: #fff;
+            border-radius: 18px;
+            padding: 2.6rem 2rem;
+            box-shadow: 0 10px 30px rgba(20, 55, 38, 0.08);
+            border-top: 5px solid var(--forest);
+            transition: transform var(--transition-speed), box-shadow var(--transition-speed);
+        }
+
+        .purpose-card:nth-child(2) { border-top-color: var(--river); }
+        .purpose-card:nth-child(3) { border-top-color: var(--earth); }
+
+        .purpose-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 45px rgba(20, 55, 38, 0.15);
+        }
+
+        .purpose-card i {
+            font-size: 2.4rem;
+            color: var(--forest);
+            margin-bottom: 1rem;
+        }
+
+        .purpose-card:nth-child(2) i { color: var(--river); }
+        .purpose-card:nth-child(3) i { color: var(--earth); }
+
+        .purpose-card h3 {
+            font-size: 1.7rem;
+            margin-bottom: 0.9rem;
+            color: var(--forest-deep);
+        }
+
+        .purpose-card p {
+            color: var(--text-muted);
+            font-size: 1.05rem;
+            line-height: 1.8;
+        }
+
+        /* ===== ¿Por qué elegir Sucre Explorer? ===== */
+        .why-section {
+            padding: 7rem 0;
+            background-color: #fff;
+        }
+
+        .why-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 2rem;
+        }
+
+        .why-card {
+            text-align: center;
+            padding: 2.4rem 1.6rem;
+            border-radius: 16px;
+            background: var(--bg-light);
+            transition: all var(--transition-speed);
+            border: 1px solid #e2e8e2;
+        }
+
+        .why-card:hover {
+            transform: translateY(-6px);
+            background: var(--forest);
+            box-shadow: 0 18px 40px rgba(46, 125, 82, 0.3);
+            border-color: var(--forest);
+        }
+
+        .why-icon {
+            width: 72px;
+            height: 72px;
+            margin: 0 auto 1.2rem;
+            border-radius: 50%;
+            background: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            color: var(--forest);
+            box-shadow: 0 6px 16px rgba(20, 55, 38, 0.12);
+            transition: all var(--transition-speed);
+        }
+
+        .why-card:hover .why-icon { color: var(--earth); transform: rotate(-6deg) scale(1.05); }
+
+        .why-card h3 {
+            font-size: 1.35rem;
+            margin-bottom: 0.5rem;
+            color: var(--forest-deep);
+            transition: color var(--transition-speed);
+        }
+
+        .why-card p {
+            color: var(--text-muted);
+            font-size: 0.97rem;
+            transition: color var(--transition-speed);
+        }
+
+        .why-card:hover h3,
+        .why-card:hover p { color: #fff; }
+
+        /* ===== Reserva ===== */
+        #book-form {
+            padding: 7rem 0;
+            background-color: var(--bg-light);
+        }
+
+        .book-actions {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        #book-form .container iframe {
+            display: block;
+            margin: 0 auto;
+            max-width: 100%;
+            min-height: 1000px;
+            border: 3px solid var(--forest);
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(20, 55, 38, 0.12);
+            background: #fff;
+        }
+
+        /* ===== Footer ===== */
+        .main-footer {
+            background-color: var(--forest-deep);
+            color: var(--text-light);
+            padding: 3.5rem 5% 1.2rem;
+            border-top: 5px solid var(--forest);
+        }
+
+        .footer-container {
+            display: flex;
+            justify-content: space-between;
+            gap: 3rem;
+            flex-wrap: wrap;
+            max-width: 1280px;
+            margin: 0 auto;
+        }
+
+        .footer-column {
+            min-width: 240px;
+            flex-grow: 1;
+        }
+
+        .footer-column h3,
+        .footer-column h4 {
+            color: var(--forest-soft);
+            font-size: 1.35rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        .footer-column h3 { font-size: 1.7rem; color: #fff; }
+
+        .footer-column p {
+            color: #cdd6cf;
+            font-size: 0.98rem;
+            margin-bottom: 0.7rem;
+            font-weight: 300;
+            line-height: 1.6;
+        }
+
+        .footer-column ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .footer-column ul li {
+            margin-bottom: 0.5rem;
+            position: relative;
+            padding-left: 1.5rem;
+        }
+
+        .footer-column ul li::before {
+            content: '\f0da';
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            color: var(--forest-soft);
+            position: absolute;
+            left: 0;
+            top: 2px;
+        }
+
+        .footer-column ul li a {
+            color: #cdd6cf;
+            text-decoration: none;
+            font-size: 0.98rem;
+            transition: color var(--transition-speed);
+        }
+
+        .footer-column ul li a:hover { color: var(--forest-soft); }
+
+        .social-icons {
+            margin-top: 1.5rem;
+            display: flex;
+            gap: 1rem;
+        }
+
+        .social-icons a {
+            background-color: var(--forest);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #fff;
+            font-size: 1.2rem;
+            transition: transform 0.3s ease, background-color 0.3s;
+        }
+
+        .social-icons a:hover {
+            transform: translateY(-5px) scale(1.1);
+            background-color: var(--earth);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            margin-top: 2.5rem;
+            padding-top: 1.2rem;
+            border-top: 1px solid #2a4a37;
+        }
+
+        .footer-bottom p {
+            color: #9bab9f;
+            font-size: 0.9rem;
+            margin-bottom: 0;
+        }
+
+        /* ===== Responsive ===== */
+        @media (max-width: 1024px) {
+            .hero-text h1 { font-size: 3.4rem; }
+            .hero-subtitle { font-size: 1.3rem; }
+            .essence-container { gap: 3rem; }
+            .hero { background-attachment: scroll; }
+            .local-section { background-attachment: scroll; }
+        }
+
+        @media (max-width: 768px) {
+            header { padding: 0.6rem 5%; }
+            .hero { min-height: 70vh; padding: 5rem 5%; }
+            .hero-text h1 { font-size: 2.6rem; }
+            .hero-subtitle { font-size: 1.15rem; }
+            .cta-btn { padding: 1rem 2.2rem; font-size: 1.05rem; }
+            .nav-links { display: none; }
+            .logo { font-size: 1.6rem; }
+            .section-title { font-size: 2.2rem; }
+            .section-subtitle { font-size: 1.05rem; margin-bottom: 2.5rem; }
+            .essence-container, .footer-container { flex-direction: column; text-align: center; }
+            .essence-tags { justify-content: center; }
+            .essence-image { margin-bottom: 2rem; }
+            .local-stats { gap: 2rem; }
+            .social-icons { justify-content: center; }
+            .whatsapp-float { width: 52px; height: 52px; font-size: 1.6rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <a href="https://wa.me/50600000000?text=Hola%20Sucre%20Explorer%2C%20quiero%20informaci%C3%B3n%20sobre%20sus%20experiencias%20%F0%9F%8C%BF" class="whatsapp-float" target="_blank" rel="noopener" aria-label="Chateá con nosotros en WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <header>
+        <nav class="container">
+            <div class="logo">⛰️<span>Sucre Explorer</span></div>
+            <ul class="nav-links">
+                <li><a href="#home">Inicio</a></li>
+                <li><a href="#essence">Nuestra esencia</a></li>
+                <li><a href="#categories">Experiencias</a></li>
+                <li><a href="#purpose">Propósito</a></li>
+                <li><a href="#why">¿Por qué nosotros?</a></li>
+                <li><a href="#book-form" class="book-btn">Reservá ahora</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- ===== HERO ===== -->
+    <section class="hero" id="home">
+        <div class="hero-text">
+            <span class="eyebrow">Turismo comunitario · Sucre, Costa Rica</span>
+            <h1>Explorá Sucre desde sus <span>raíces</span></h1>
+            <p class="hero-subtitle">
+                Naturaleza, aventura y cultura viva en el corazón de Sucre. Recorré ríos cristalinos,
+                cañones, montañas y senderos de la mano de jóvenes del pueblo que crecieron explorándolos.
+            </p>
+            <div class="hero-actions">
+                <a href="#categories" class="cta-btn"><i class="fas fa-compass"></i> Descubrí las experiencias</a>
+                <a href="https://wa.me/50600000000?text=Hola%20Sucre%20Explorer%2C%20quiero%20reservar%20una%20experiencia" target="_blank" rel="noopener" class="cta-btn whatsapp"><i class="fab fa-whatsapp"></i> Reservá por WhatsApp</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== NUESTRA ESENCIA ===== -->
+    <section class="essence-section animated" id="essence">
+        <div class="container essence-container">
+            <div class="essence-image">
+                <img src="https://r2.starticket.cr/cdn-cgi/image/width=1080,quality=60/user_content/event_images/event_page-900-63ec580d2b7c36e1027b23b80da26d9e.jpg" alt="Guías locales de Sucre Explorer junto a un río de Sucre">
+            </div>
+            <div class="essence-text">
+                <span class="eyebrow">Nuestra esencia</span>
+                <h2>Nacimos explorando este territorio</h2>
+                <p>
+                    Sucre Explorer nace de la pasión de un grupo de amigos del pueblo de Sucre que crecieron
+                    explorando sus ríos, senderos, montañas y cataratas. Lo que empezó como aventuras de niñez
+                    hoy es un proyecto que abre las puertas de nuestro hogar al mundo.
+                </p>
+                <p>
+                    Más que una empresa turística, somos un puente entre los visitantes y la comunidad:
+                    queremos que cada persona descubra paisajes únicos, historias locales y experiencias
+                    auténticas, sintiendo a Sucre tal como lo vivimos nosotros desde adentro.
+                </p>
+                <div class="essence-tags">
+                    <span><i class="fas fa-water"></i> Ríos y cataratas</span>
+                    <span><i class="fas fa-mountain"></i> Montañas y senderos</span>
+                    <span><i class="fas fa-hand-holding-heart"></i> Comunidad local</span>
+                    <span><i class="fas fa-leaf"></i> Naturaleza viva</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== EXPERIENCIAS (CATEGORÍAS) ===== -->
+    <section class="categories-section animated" id="categories">
+        <div class="container">
+            <span class="eyebrow" style="display:block; text-align:center;">Nuestras experiencias</span>
+            <h2 class="section-title">Elegí tu próxima aventura</h2>
+            <p class="section-subtitle">Cinco maneras de vivir Sucre: desde la adrenalina de los cañones hasta la calma de nuestras tradiciones rurales.</p>
+            <div class="categories-grid">
+                <div class="category-card" onclick="showTours('aventura')">
+                    <div class="category-image-wrapper">
+                        <img src="https://sancarlosdigital.com/wp-content/uploads/2024/03/canon-lavieja2.jpg" alt="Cañón del Río La Vieja" class="category-image">
+                        <div class="image-overlay"></div>
+                    </div>
+                    <div class="category-info">
+                        <i class="fas fa-water category-icon"></i>
+                        <h3>Aventura y cañones</h3>
+                        <p>Cañones, cascadas y pozas cristalinas para los amantes de la adrenalina.</p>
+                    </div>
+                </div>
+
+                <div class="category-card" onclick="showTours('montanas')">
+                    <div class="category-image-wrapper">
+                        <img src="https://sancarlosdigital.com/wp-content/uploads/2019/01/volcan-platanar.jpg" alt="Volcán Platanar en Sucre" class="category-image">
+                        <div class="image-overlay"></div>
+                    </div>
+                    <div class="category-info">
+                        <i class="fas fa-mountain category-icon"></i>
+                        <h3>Montañas y volcanes dormidos</h3>
+                        <p>Trekking a cimas imponentes y volcanes inactivos con vistas de 360°.</p>
+                    </div>
+                </div>
+
+                <div class="category-card" onclick="showTours('aves')">
+                    <div class="category-image-wrapper">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQCxJZbDx04ex60N_vax4Y9x_QDsZ2NsR7XLp&s" alt="Observación de aves en Sucre" class="category-image">
+                        <div class="image-overlay"></div>
+                    </div>
+                    <div class="category-info">
+                        <i class="fas fa-binoculars category-icon"></i>
+                        <h3>Birdwatching y vida silvestre</h3>
+                        <p>Observación guiada de aves endémicas y fauna en su hábitat natural.</p>
+                    </div>
+                </div>
+
+                <div class="category-card" onclick="showTours('cultura')">
+                    <div class="category-image-wrapper">
+                        <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=800&h=600&fit=crop" alt="Cultura rural y comunidad de Sucre" class="category-image">
+                        <div class="image-overlay"></div>
+                    </div>
+                    <div class="category-info">
+                        <i class="fas fa-people-group category-icon"></i>
+                        <h3>Cultura rural y comunidad</h3>
+                        <p>Tradiciones, sabores y la vida cotidiana de las familias de Sucre.</p>
+                    </div>
+                </div>
+
+                <div class="category-card" onclick="showTours('nocturnas')">
+                    <div class="category-image-wrapper">
+                        <img src="https://images.unsplash.com/photo-1419242902214-272b3f66ee7a?w=800&h=600&fit=crop" alt="Experiencias nocturnas en Sucre" class="category-image">
+                        <div class="image-overlay"></div>
+                    </div>
+                    <div class="category-info">
+                        <i class="fas fa-star category-icon"></i>
+                        <h3>Experiencias nocturnas</h3>
+                        <p>Cielos estrellados, fauna nocturna y fogatas bajo la selva.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== TOURS: AVENTURA Y CAÑONES ===== -->
+    <section class="tours-section" id="tours-aventura">
+        <div class="container">
+            <button class="back-btn" onclick="backToCategories()"><i class="fas fa-arrow-left"></i> Volver a experiencias</button>
+            <h2 class="section-title">Aventura y cañones</h2>
+            <p class="tours-intro">Sumergite en los ríos y cañones que conocemos palmo a palmo. Aventura segura, paisajes de película y el agua más clara de Sucre.</p>
+            <div class="tours-grid">
+                <div class="tour-card animated">
+                    <div class="tour-image"><i class="fas fa-water"></i></div>
+                    <div class="tour-content">
+                        <span class="tour-tag"><i class="fas fa-gauge-high"></i> Nivel intermedio</span>
+                        <h3>Cañones del Río La Vieja</h3>
+                        <p>Recorré las imponentes paredes naturales del Río La Vieja, en plena Ciudad Esmeralda. Saltos de agua, pozas turquesa y formaciones de roca esculpidas por el río.</p>
+                        <div class="tour-details">
+                            <div class="tour-price">$35 <small>USD / persona</small></div>
+                            <a href="https://wa.me/50600000000?text=Hola%20Sucre%20Explorer%2C%20quiero%20reservar%20el%20tour%20Ca%C3%B1ones%20del%20R%C3%ADo%20La%20Vieja" target="_blank" rel="noopener" class="tour-btn"><i class="fab fa-whatsapp"></i> Reservar</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tour-card animated">
+                    <div class="tour-image"><i class="fas fa-person-swimming"></i></div>
+                    <div class="tour-content">
+                        <span class="tour-tag"><i class="fas fa-gauge-high"></i> Apto para familias</span>
+                        <h3>Pozas de Sucre</h3>
+                        <p>Una caminata suave entre el bosque que te lleva a una cadena de pozas naturales. El oasis perfecto para nadar, refrescarte y desconectar rodeado de naturaleza.</p>
+                        <div class="tour-details">
+                            <div class="tour-price">$45 <small>USD / persona</small></div>
+                            <a href="https://wa.me/50600000000?text=Hola%20Sucre%20Explorer%2C%20quiero%20reservar%20el%20tour%20Pozas%20de%20Sucre" target="_blank" rel="noopener" class="tour-btn"><i class="fab fa-whatsapp"></i> Reservar</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tour-card animated">
+                    <div class="tour-image"><i class="fas fa-mountain-sun"></i></div>
+                    <div class="tour-content">
+                        <span class="tour-tag"><i class="fas fa-gauge-high"></i> Nivel avanzado</span>
+                        <h3>Cascada Las Gemelas</h3>
+                        <p>Trekking exigente a través de montaña densa hasta Las Gemelas, dos impresionantes caídas de agua que descienden lado a lado. Una recompensa inolvidable.</p>
+                        <div class="tour-details">
+                            <div class="tour-price">$40 <small>USD / persona</small></div>
+                            <a href="https://wa.me/50600000000?text=Hola%20Sucre%20Explorer%2C%20quiero%20reservar%20el%20tour%20Cascada%20Las%20Gemelas" target="_blank" rel="noopener" class="tour-btn"><i class="fab fa-whatsapp"></i> Reservar</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== TOURS: MONTAÑAS Y VOLCANES DORMIDOS ===== -->
+    <section class="tours-section" id="tours-montanas">
+        <div class="container">
+            <button class="back-btn" onclick="backToCategories()"><i class="fas fa-arrow-left"></i> Volver a experiencias</button>
+            <h2 class="section-title">Montañas y volcanes dormidos</h2>
+            <p class="tours-intro">Conquistá las cimas que rodean Sucre. Amaneceres sobre el valle, volcanes inactivos y vistas que se ganan paso a paso.</p>
+            <div class="tours-grid">
+                <div class="tour-card animated">
+                    <div class="tour-image"><i class="fas fa-person-hiking"></i></div>
+                    <div class="tour-content">
+                        <span class="tour-tag"><i class="fas fa-gauge-high"></i> Nivel intermedio</span>
+                        <h3>Amanecer en Volcán Platanar</h3>
+                        <p>Salida de madrugada hacia uno de los miradores más altos de la zona. Llegá a la cima a tiempo para ver cómo el sol enciende el valle de Sucre.</p>
+                        <div class="tour-details">
+                            <div class="tour-price">$30 <small>USD / persona</small></div>
+                            <a href="https://wa.me/50600000000?text=Hola%20Sucre%20Explorer%2C%20quiero%20reservar%20el%20tour%20Amanecer%20en%20Volc%C3%A1n%20Platanar" target="_blank" rel="noopener" class="tour-btn"><i class="fab fa-whatsapp"></i> Reservar</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tour-card animated">
+                    <div class="tour-image"><i class="fas fa-cloud-sun"></i></div>
+                    <div class="tour-content">
+                        <span class="tour-tag"><i class="fas fa-gauge-high"></i> Nivel moderado</span>
+                        <h3>Volcán Porvenir Experience</h3>
+                        <p>Una caminata de dificultad moderada con vistas espectaculares de la cordillera. Incluye un desayuno típico en la cima para reponer energías.</p>
+                        <div class="tour-details">
+                            <div class="tour-price">$35 <small>USD / persona</small></div>
+                            <a href="https://wa.me/50600000000?text=Hola%20Sucre%20Explorer%2C%20quiero%20reservar%20el%20tour%20Volc%C3%A1n%20Porvenir%20Experience" target="_blank" rel="noopener" class="tour-btn"><i class="fab fa-whatsapp"></i> Reservar</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tour-card animated">
+                    <div class="tour-image"><i class="fas fa-shoe-prints"></i></div>
+                    <div class="tour-content">
+                        <span class="tour-tag"><i class="fas fa-gauge-high"></i> Nivel exigente</span>
+                        <h3>Desafío Cerro Viejo</h3>
+                        <p>Trekking de día completo y alta exigencia por varios cerros encadenados. Pensado para aventureros experimentados que buscan poner a prueba su resistencia.</p>
+                        <div class="tour-details">
+                            <div class="tour-price">$50 <small>USD / persona</small></div>
+                            <a href="https://wa.me/50600000000?text=Hola%20Sucre%20Explorer%2C%20quiero%20reservar%20el%20tour%20Desaf%C3%ADo%20Cerro%20Viejo" target="_blank" rel="noopener" class="tour-btn"><i class="fab fa-whatsapp"></i> Reservar</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== TOURS: BIRDWATCHING Y VIDA SILVESTRE ===== -->
+    <section class="tours-section" id="tours-aves">
+        <div class="container">
+            <button class="back-btn" onclick="backToCategories()"><i class="fas fa-arrow-left"></i> Volver a experiencias</button>
+            <h2 class="section-title">Birdwatching y vida silvestre</h2>
+            <p class="tours-intro">Sucre es un paraíso para los observadores de aves. Guías que conocen cada canto te ayudan a encontrar especies endémicas y, con suerte, al esquivo quetzal.</p>
+            <div class="tours-grid">
+                <div class="tour-card animated">
+                    <div class="tour-image"><i class="fas fa-feather-pointed"></i></div>
+                    <div class="tour-content">
+                        <span class="tour-tag"><i class="fas fa-clock"></i> Salida al amanecer</span>
+                        <h3>La Vieja Birding</h3>
+                        <p>Observación matutina de más de 50 especies de aves, varias de ellas endémicas. Incluye binoculares de alta calidad y un guía especializado en avifauna local.</p>
+                        <div class="tour-details">
+                            <div class="tour-price">$40 <small>USD / persona</small></div>
+                            <a href="https://wa.me/50600000000?text=Hola%20Sucre%20Explorer%2C%20quiero%20reservar%20el%20tour%20La%20Vieja%20Birding" target="_blank" rel="noopener" class="tour-btn"><i class="fab fa-whatsapp"></i> Reservar</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tour-card animated">
+                    <div class="tour-image"><i class="fas fa-binoculars"></i></div>
+                    <div class="tour-content">
+                        <span class="tour-tag"><i class="fas fa-clock"></i> Salida al amanecer</span>
+                        <h3>Amanecer en Sucre</h3>
+                        <p>Una salida temprana hacia los mejores puntos de avistamiento del pueblo, donde es posible observar más de 40 especies de aves mientras despierta el bosque.</p>
+                        <div class="tour-details">
+                            <div class="tour-price">$45 <small>USD / persona</small></div>
+                            <a href="https://wa.me/50600000000?text=Hola%20Sucre%20Explorer%2C%20quiero%20reservar%20el%20tour%20Amanecer%20en%20Sucre" target="_blank" rel="noopener" class="tour-btn"><i class="fab fa-whatsapp"></i> Reservar</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tour-card animated">
+                    <div class="tour-image"><i class="fas fa-camera"></i></div>
+                    <div class="tour-content">
+                        <span class="tour-tag"><i class="fas fa-dove"></i> Avistamiento de quetzal</span>
+                        <h3>Bosque del Congo</h3>
+                        <p>Adentrate en el bosque del Congo para observar una gran variedad de aves. Con paciencia y un poco de suerte, podrás avistar al imponente quetzal.</p>
+                        <div class="tour-details">
+                            <div class="tour-price">$38 <small>USD / persona</small></div>
+                            <a href="https://wa.me/50600000000?text=Hola%20Sucre%20Explorer%2C%20quiero%20reservar%20el%20tour%20Bosque%20del%20Congo" target="_blank" rel="noopener" class="tour-btn"><i class="fab fa-whatsapp"></i> Reservar</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== TOURS: CULTURA RURAL Y COMUNIDAD ===== -->
+    <section class="tours-section" id="tours-cultura">
+        <div class="container">
+            <button class="back-btn" onclick="backToCategories()"><i class="fas fa-arrow-left"></i> Volver a experiencias</button>
+            <h2 class="section-title">Cultura rural y comunidad</h2>
+            <p class="tours-intro">El corazón de Sucre está en su gente. Compartí la mesa, los oficios y las historias de las familias que hacen de este pueblo un lugar único.</p>
+            <div class="tours-grid">
+                <div class="tour-card animated">
+                    <div class="tour-image"><i class="fas fa-mug-hot"></i></div>
+                    <div class="tour-content">
+                        <span class="tour-tag"><i class="fas fa-seedling"></i> Vivencia local</span>
+                        <h3>Ruta del Café y el Campo</h3>
+                        <p>Acompañá a una familia productora desde la recolección del grano hasta la taza. Conocé el oficio cafetalero y degustá un café recién tostado en plena finca.</p>
+                        <div class="tour-details">
+                            <div class="tour-price">$32 <small>USD / persona</small></div>
+                            <a href="https://wa.me/50600000000?text=Hola%20Sucre%20Explorer%2C%20quiero%20reservar%20el%20tour%20Ruta%20del%20Caf%C3%A9%20y%20el%20Campo" target="_blank" rel="noopener" class="tour-btn"><i class="fab fa-whatsapp"></i> Reservar</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tour-card animated">
+                    <div class="tour-image"><i class="fas fa-utensils"></i></div>
+                    <div class="tour-content">
+                        <span class="tour-tag"><i class="fas fa-bowl-food"></i> Sabores de Sucre</span>
+                        <h3>Cocina Tradicional Sucreña</h3>
+                        <p>Cociná junto a las cocineras del pueblo platillos típicos a base de ingredientes de la zona. Una experiencia de sabores, recetas heredadas y sobremesa auténtica.</p>
+                        <div class="tour-details">
+                            <div class="tour-price">$36 <small>USD / persona</small></div>
+                            <a href="https://wa.me/50600000000?text=Hola%20Sucre%20Explorer%2C%20quiero%20reservar%20el%20tour%20Cocina%20Tradicional%20Sucre%C3%B1a" target="_blank" rel="noopener" class="tour-btn"><i class="fab fa-whatsapp"></i> Reservar</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tour-card animated">
+                    <div class="tour-image"><i class="fas fa-book-open"></i></div>
+                    <div class="tour-content">
+                        <span class="tour-tag"><i class="fas fa-landmark"></i> Historia viva</span>
+                        <h3>Raíces de Sucre</h3>
+                        <p>Un recorrido a pie por el pueblo guiado por sus propios vecinos. Historias, leyendas y tradiciones que cuentan cómo Sucre llegó a ser lo que es hoy.</p>
+                        <div class="tour-details">
+                            <div class="tour-price">$25 <small>USD / persona</small></div>
+                            <a href="https://wa.me/50600000000?text=Hola%20Sucre%20Explorer%2C%20quiero%20reservar%20el%20tour%20Ra%C3%ADces%20de%20Sucre" target="_blank" rel="noopener" class="tour-btn"><i class="fab fa-whatsapp"></i> Reservar</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== TOURS: EXPERIENCIAS NOCTURNAS ===== -->
+    <section class="tours-section" id="tours-nocturnas">
+        <div class="container">
+            <button class="back-btn" onclick="backToCategories()"><i class="fas fa-arrow-left"></i> Volver a experiencias</button>
+            <h2 class="section-title">Experiencias nocturnas</h2>
+            <p class="tours-intro">Cuando cae el sol, Sucre cobra otra vida. Linternas, sonidos de la selva y un cielo estrellado lejos de las luces de la ciudad.</p>
+            <div class="tours-grid">
+                <div class="tour-card animated">
+                    <div class="tour-image"><i class="fas fa-frog"></i></div>
+                    <div class="tour-content">
+                        <span class="tour-tag"><i class="fas fa-moon"></i> Tour nocturno</span>
+                        <h3>Nocturna La Vieja</h3>
+                        <p>Observá la fauna que solo aparece de noche: insectos, reptiles y una gran variedad de ranas. Con suerte, también podrás encontrar alguna serpiente en su hábitat.</p>
+                        <div class="tour-details">
+                            <div class="tour-price">$42 <small>USD / persona</small></div>
+                            <a href="https://wa.me/50600000000?text=Hola%20Sucre%20Explorer%2C%20quiero%20reservar%20el%20tour%20Nocturna%20La%20Vieja" target="_blank" rel="noopener" class="tour-btn"><i class="fab fa-whatsapp"></i> Reservar</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tour-card animated">
+                    <div class="tour-image"><i class="fas fa-campground"></i></div>
+                    <div class="tour-content">
+                        <span class="tour-tag"><i class="fas fa-fire"></i> Incluye fogata</span>
+                        <h3>Nocturna Sucre</h3>
+                        <p>Una experiencia única de trekking guiado con linternas: avistamiento de fauna nocturna, los sonidos del bosque y una fogata final bajo las estrellas.</p>
+                        <div class="tour-details">
+                            <div class="tour-price">$35 <small>USD / persona</small></div>
+                            <a href="https://wa.me/50600000000?text=Hola%20Sucre%20Explorer%2C%20quiero%20reservar%20el%20tour%20Nocturna%20Sucre" target="_blank" rel="noopener" class="tour-btn"><i class="fab fa-whatsapp"></i> Reservar</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tour-card animated">
+                    <div class="tour-image"><i class="fas fa-paw"></i></div>
+                    <div class="tour-content">
+                        <span class="tour-tag"><i class="fas fa-moon"></i> Tour nocturno</span>
+                        <h3>Nocturna Congo</h3>
+                        <p>Adentrate en el bosque del Congo después del atardecer para descubrir murciélagos, búhos, ranas y otras especies de hábitos nocturnos.</p>
+                        <div class="tour-details">
+                            <div class="tour-price">$40 <small>USD / persona</small></div>
+                            <a href="https://wa.me/50600000000?text=Hola%20Sucre%20Explorer%2C%20quiero%20reservar%20el%20tour%20Nocturna%20Congo" target="_blank" rel="noopener" class="tour-btn"><i class="fab fa-whatsapp"></i> Reservar</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== SOMOS DE AQUÍ ===== -->
+    <section class="local-section animated" id="local">
+        <div class="container">
+            <span class="eyebrow">Somos de aquí</span>
+            <h2>Sucre no es nuestro destino: es nuestro hogar</h2>
+            <p class="local-quote">
+                Cada sendero que recorrés con nosotros lo caminamos desde niños. No leímos estos paisajes en
+                una guía: crecimos en ellos. Por eso, cuando viajás con Sucre Explorer, no contratás un tour:
+                te recibe la comunidad que conoce cada río, cada cima y cada historia de este pueblo.
+            </p>
+            <div class="local-stats">
+                <div class="local-stat">
+                    <span class="num">100%</span>
+                    <span class="label">Guías nacidos en Sucre</span>
+                </div>
+                <div class="local-stat">
+                    <span class="num">+15</span>
+                    <span class="label">Experiencias locales</span>
+                </div>
+                <div class="local-stat">
+                    <span class="num">∞</span>
+                    <span class="label">Historias por contar</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== NUESTRO PROPÓSITO ===== -->
+    <section class="purpose-section animated" id="purpose">
+        <div class="container">
+            <span class="eyebrow" style="display:block; text-align:center;">Nuestro propósito</span>
+            <h2 class="section-title">Lo que nos mueve</h2>
+            <p class="section-subtitle">Creemos en un turismo que cuida el entorno, fortalece a la comunidad y deja huella en quien nos visita.</p>
+            <div class="purpose-grid">
+                <div class="purpose-card">
+                    <i class="fas fa-bullseye"></i>
+                    <h3>Misión</h3>
+                    <p>
+                        Brindar experiencias turísticas seguras, auténticas y memorables que conecten a los
+                        visitantes con la naturaleza, la cultura y las tradiciones de Sucre, impulsando el
+                        desarrollo económico de la comunidad.
+                    </p>
+                </div>
+                <div class="purpose-card">
+                    <i class="fas fa-binoculars"></i>
+                    <h3>Visión</h3>
+                    <p>
+                        Ser la principal referencia de turismo de aventura y turismo rural en Sucre, reconocida
+                        por promover la conservación del entorno natural, el orgullo cultural y el emprendimiento
+                        local.
+                    </p>
+                </div>
+                <div class="purpose-card">
+                    <i class="fas fa-bridge"></i>
+                    <h3>Propósito</h3>
+                    <p>
+                        Ser un puente entre los visitantes y la comunidad de Sucre, mostrando la belleza natural,
+                        la cultura, la historia y la esencia local para que cada viaje genere bienestar compartido
+                        y orgullo por nuestras raíces.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== ¿POR QUÉ ELEGIR SUCRE EXPLORER? ===== -->
+    <section class="why-section animated" id="why">
+        <div class="container">
+            <span class="eyebrow" style="display:block; text-align:center;">¿Por qué elegir Sucre Explorer?</span>
+            <h2 class="section-title">Cinco razones para viajar con nosotros</h2>
+            <p class="section-subtitle">Una experiencia confiable y profesional, con el alma de un pueblo que abre sus puertas.</p>
+            <div class="why-grid">
+                <div class="why-card">
+                    <div class="why-icon"><i class="fas fa-person-hiking"></i></div>
+                    <h3>Guías locales</h3>
+                    <p>Personas de Sucre que conocen cada sendero, especie e historia de primera mano.</p>
+                </div>
+                <div class="why-card">
+                    <div class="why-icon"><i class="fas fa-heart"></i></div>
+                    <h3>Experiencias auténticas</h3>
+                    <p>Nada de rutas masificadas: vivís el Sucre real, tal como lo vivimos nosotros.</p>
+                </div>
+                <div class="why-card">
+                    <div class="why-icon"><i class="fas fa-leaf"></i></div>
+                    <h3>Turismo sostenible</h3>
+                    <p>Cuidamos los ríos, bosques y senderos para que sigan vivos por generaciones.</p>
+                </div>
+                <div class="why-card">
+                    <div class="why-icon"><i class="fas fa-shield-halved"></i></div>
+                    <h3>Aventura segura</h3>
+                    <p>Protocolos, equipo adecuado y guías capacitados en primeros auxilios.</p>
+                </div>
+                <div class="why-card">
+                    <div class="why-icon"><i class="fas fa-hands-holding-circle"></i></div>
+                    <h3>Impacto comunitario</h3>
+                    <p>Cada reserva impulsa la economía y el emprendimiento de las familias de Sucre.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== RESERVA ===== -->
+    <section id="book-form" class="animated">
+        <div class="container">
+            <span class="eyebrow" style="display:block; text-align:center;">Reservá tu experiencia</span>
+            <h2 class="section-title">Empezá tu aventura en Sucre</h2>
+            <p class="section-subtitle">
+                Asegurá tu cupo completando el formulario o, si preferís algo más rápido y cercano, escribinos
+                directamente por WhatsApp. Te respondemos personalmente.
+            </p>
+            <div class="book-actions">
+                <a href="https://wa.me/50600000000?text=Hola%20Sucre%20Explorer%2C%20quiero%20reservar%20una%20experiencia%20%F0%9F%8C%BF" target="_blank" rel="noopener" class="cta-btn whatsapp"><i class="fab fa-whatsapp"></i> Reservá por WhatsApp</a>
+            </div>
+            <iframe src="https://docs.google.com/forms/d/e/1FAIpQLScTnYfqDFcVnfgHk_xsC7wiuDbaozd4qwnEEnZzI39OXDkKdQ/viewform?embedded=true" width="640" height="1000" frameborder="0" marginheight="0" marginwidth="0" title="Formulario de reserva Sucre Explorer">Cargando…</iframe>
+        </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="main-footer">
+        <div class="footer-container">
+            <div class="footer-column">
+                <h3>⛰️ Sucre Explorer</h3>
+                <p>
+                    Turismo comunitario de aventura y rural en Sucre, Costa Rica. Un puente entre los visitantes
+                    y nuestra comunidad para descubrir paisajes únicos, historias locales y experiencias auténticas.
+                </p>
+                <p style="color: var(--forest-soft); font-weight: 600;">Explorá Sucre desde sus raíces. 🌿</p>
+            </div>
+
+            <div class="footer-column">
+                <h4>Navegación</h4>
+                <ul>
+                    <li><a href="#home">Inicio</a></li>
+                    <li><a href="#essence">Nuestra esencia</a></li>
+                    <li><a href="#categories">Experiencias</a></li>
+                    <li><a href="#purpose">Nuestro propósito</a></li>
+                    <li><a href="#why">¿Por qué nosotros?</a></li>
+                    <li><a href="#book-form">Reservar</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-column">
+                <h4>Contacto</h4>
+                <p><i class="fab fa-whatsapp fa-fw"></i> +506 0000-0000</p>
+                <p><i class="fas fa-envelope fa-fw"></i> hola@sucreexplorer.com</p>
+                <p><i class="fas fa-map-marker-alt fa-fw"></i> Sucre, San Carlos, Costa Rica</p>
+
+                <div class="social-icons">
+                    <a href="https://wa.me/50600000000" target="_blank" rel="noopener" aria-label="Escribinos por WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                    <a href="#" aria-label="Seguinos en Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" aria-label="Seguinos en Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="#" aria-label="Seguinos en YouTube"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>© 2025 Sucre Explorer · Turismo comunitario hecho en Sucre, Costa Rica. Pura Vida en cada sendero.</p>
+        </div>
+    </footer>
+
+    <script>
+        /**
+         * Muestra los tours de una categoría y maneja la navegación dinámica.
+         */
+        function showTours(category) {
+            const categoriesSection = document.getElementById('categories');
+            const targetSectionId = 'tours-' + category;
+            const activeTourSection = document.getElementById(targetSectionId);
+
+            // Ocultar la sección de categorías
+            categoriesSection.style.display = 'none';
+
+            // Ocultar todas las secciones de tours
+            document.querySelectorAll('.tours-section').forEach(section => {
+                section.classList.remove('active');
+            });
+
+            // Mostrar la sección de tours correspondiente
+            if (activeTourSection) {
+                activeTourSection.classList.add('active');
+
+                // Animación de entrada de las tarjetas del tour
+                setTimeout(() => {
+                    const tourCards = activeTourSection.querySelectorAll('.tour-card.animated');
+                    tourCards.forEach((card, index) => {
+                        card.style.transitionDelay = `${index * 0.1}s`;
+                        card.classList.add('fade-in-up');
+                    });
+                }, 100);
+
+                activeTourSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        }
+
+        function backToCategories() {
+            const categoriesSection = document.getElementById('categories');
+
+            document.querySelectorAll('.tours-section').forEach(section => {
+                section.classList.remove('active');
+                section.querySelectorAll('.tour-card.animated').forEach(card => {
+                    card.classList.remove('fade-in-up');
+                });
+            });
+
+            categoriesSection.style.display = 'block';
+            categoriesSection.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        /**
+         * Animaciones de entrada (fade-in-up) al hacer scroll, con Intersection Observer.
+         */
+        document.addEventListener('DOMContentLoaded', () => {
+            const animatedElements = document.querySelectorAll('.animated:not(.hero-text)');
+
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('fade-in-up');
+
+                        // Animar tarjetas internas con un leve retraso escalonado
+                        const cardElements = entry.target.querySelectorAll('.purpose-card, .why-card');
+                        cardElements.forEach((card, index) => {
+                            card.style.transitionDelay = `${index * 0.12}s`;
+                        });
+
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, {
+                rootMargin: '0px',
+                threshold: 0.15
+            });
+
+            animatedElements.forEach(element => observer.observe(element));
+
+            // Forzar animación de la primera sección si ya está visible al cargar
+            if (animatedElements.length > 0) {
+                const firstElement = animatedElements[0];
+                if (firstElement.getBoundingClientRect().top < window.innerHeight) {
+                    firstElement.classList.add('fade-in-up');
+                }
+            }
+        });
+    </script>
+</body>
+</html>
